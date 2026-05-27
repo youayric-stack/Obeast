@@ -15,7 +15,7 @@ function ZoomImage({ src, alt, width, height, sizes, wrapperClassName, offset = 
   wipeFrom?: 'top' | 'bottom'
 }) {
   const ref = useRef<HTMLDivElement>(null)
-  const { scrollYProgress } = useScroll({ target: ref, offset })
+  const { scrollYProgress } = useScroll({ target: ref, offset: offset as any })
   const rawScale = useTransform(scrollYProgress, [0, 0.6], [1.22, 1.0])
   const scale = useSpring(rawScale, { stiffness: 60, damping: 20, restDelta: 0.0001 })
   const isInView = useInView(ref, { once: true, amount: 0.3 })
