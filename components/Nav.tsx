@@ -11,15 +11,33 @@ export default function Nav() {
     >
       <div className="relative flex items-center px-8 md:px-14 h-20">
 
-        <div className="flex-1" />
+        {/* Mobile layout */}
+        <div className="flex md:hidden w-full justify-center items-center gap-10">
+          <a href="#hero" className="flex items-center gap-2">
+            <svg width="36" height="36" viewBox="0 0 22 22" fill="none" className="text-[#0d1b3e]">
+              <circle cx="11" cy="11" r="10" stroke="currentColor" strokeWidth="0.8" />
+            </svg>
+            <span className="font-serif font-bold text-lg tracking-[0.45em] uppercase text-[#0d1b3e]">
+              beast
+            </span>
+          </a>
+          <a
+            href="#menu"
+            className="font-serif font-bold text-lg tracking-[0.25em] uppercase text-[#0d1b3e]"
+          >
+            La carte
+          </a>
+        </div>
 
-        {/* Center — Framer Motion owns both translate and scale to avoid conflicts */}
+        {/* Desktop layout */}
+        <div className="hidden md:flex flex-1" />
+
         <motion.a
           href="#hero"
           style={{ x: '-50%' }}
           whileHover={{ scale: 1.13 }}
           transition={{ type: 'spring', stiffness: 280, damping: 18 }}
-          className="absolute left-1/2 z-10 flex items-center gap-2"
+          className="absolute left-1/2 z-10 hidden md:flex items-center gap-2"
         >
           <svg width="44" height="44" viewBox="0 0 22 22" fill="none" className="text-[#0d1b3e]">
             <circle cx="11" cy="11" r="10" stroke="currentColor" strokeWidth="0.8" />
@@ -29,8 +47,7 @@ export default function Nav() {
           </span>
         </motion.a>
 
-        {/* Right — links */}
-        <div className="flex-1 flex items-center justify-end gap-8 -translate-x-10">
+        <div className="hidden md:flex flex-1 items-center justify-end gap-8 -translate-x-10">
           <motion.a
             href="#menu"
             whileHover={{ scale: 1.18 }}

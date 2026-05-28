@@ -73,9 +73,38 @@ function ItemReveal({ name, starred, price, desc, delay }: {
   const isInView = useInView(ref, { once: true, margin: '-40px' })
 
   return (
-    <div ref={ref} style={{ paddingTop: '1.4rem', paddingBottom: '1.4rem' }}>
-      <div className="flex items-center">
-        <span className="font-serif text-2xl md:text-3xl text-[#1c1a17] shrink-0 overflow-hidden" style={{ verticalAlign: 'bottom' }}>
+    <div ref={ref} style={{ paddingTop: 'var(--menu-item-py)', paddingBottom: 'var(--menu-item-py)' }}>
+      {/* Mobile layout: name wraps, price on its own line */}
+      <div className="md:hidden">
+        <motion.p
+          className="font-serif text-2xl text-[#1c1a17]"
+          initial={{ opacity: 0 }}
+          animate={isInView ? { opacity: 1 } : { opacity: 0 }}
+          transition={{ duration: 0.6, ease: 'easeOut', delay }}
+        >
+          {starred ? '* ' : ''}{name}
+        </motion.p>
+        <div className="flex items-center mt-1">
+          <motion.div
+            className="flex-1 h-px bg-[#b89a6a] mr-2"
+            initial={{ scaleX: 0 }}
+            animate={isInView ? { scaleX: 1 } : { scaleX: 0 }}
+            transition={{ duration: 0.8, ease: [0.76, 0, 0.24, 1], delay: delay + 0.1 }}
+            style={{ transformOrigin: 'left' }}
+          />
+          <motion.span
+            className="font-serif text-base text-[#1c1a17] shrink-0 tabular-nums"
+            initial={{ opacity: 0 }}
+            animate={isInView ? { opacity: 1 } : { opacity: 0 }}
+            transition={{ duration: 0.6, ease: 'easeOut', delay: delay + 0.15 }}
+          >
+            {price} €
+          </motion.span>
+        </div>
+      </div>
+      {/* Desktop layout: single row with separator */}
+      <div className="hidden md:flex items-center">
+        <span className="font-serif text-3xl text-[#1c1a17] shrink-0 overflow-hidden" style={{ verticalAlign: 'bottom' }}>
           <motion.span
             className="inline-block"
             initial={{ y: '115%' }}
@@ -86,13 +115,13 @@ function ItemReveal({ name, starred, price, desc, delay }: {
           </motion.span>
         </span>
         <motion.div
-          className="flex-1 h-px bg-[#b89a6a] mx-6 md:mx-10"
-          initial={{ scaleX: 0, originX: 0 }}
+          className="flex-1 h-px bg-[#b89a6a] mx-10"
+          initial={{ scaleX: 0 }}
           animate={isInView ? { scaleX: 1 } : { scaleX: 0 }}
           transition={{ duration: 0.8, ease: [0.76, 0, 0.24, 1], delay: delay + 0.1 }}
           style={{ transformOrigin: 'left' }}
         />
-        <span className="font-serif text-2xl md:text-3xl text-[#1c1a17] shrink-0 tabular-nums overflow-hidden" style={{ verticalAlign: 'bottom' }}>
+        <span className="font-serif text-3xl text-[#1c1a17] shrink-0 tabular-nums overflow-hidden" style={{ verticalAlign: 'bottom' }}>
           <motion.span
             className="inline-block"
             initial={{ y: '115%' }}
@@ -119,21 +148,23 @@ function ItemReveal({ name, starred, price, desc, delay }: {
 
 export default function MenuSection() {
   return (
-    <section id="menu" className="bg-[#F9FBFA] flex justify-center" style={{ paddingTop: '11rem', paddingBottom: '11rem' }}>
-      <div className="w-full max-w-[780px] px-6 md:px-8">
+    <section id="menu" className="bg-[#F9FBFA] flex justify-center pt-16 pb-12 md:pt-0 md:pb-0">
+      <div className="w-full max-w-[780px]" style={{ paddingLeft: '2rem', paddingRight: '2rem' }}>
 
         <h1
-          className="font-serif text-6xl md:text-8xl tracking-[0.2em] text-[#1c1a17] text-center"
-          style={{ marginBottom: '5rem' }}
+          className="font-serif text-5xl md:text-8xl tracking-[0.2em] text-[#1c1a17] text-center"
+          style={{ marginBottom: 'var(--menu-h1-mb)' }}
         >
           <TextReveal text="LA CARTE" by="chars" duration={1.2} stagger={0.07} />
         </h1>
 
         {MENU.map((section, si) => (
-          <div key={section.title} style={si > 0 ? { marginTop: '5rem' } : {}}>
+          <div key={section.title}>
+            {si > 0 && <div className="md:hidden" style={{ height: '3rem' }} />}
+            {si > 0 && <div className="hidden md:block" style={{ height: '5rem' }} />}
 
             <h2
-              className="font-serif text-5xl md:text-6xl tracking-[0.2em] text-[#1c1a17] text-center"
+              className="font-serif text-4xl md:text-6xl tracking-[0.1em] md:tracking-[0.2em] text-[#1c1a17] text-center"
               style={{ marginBottom: '2rem' }}
             >
               <TextReveal text={section.title} by="chars" duration={1.1} stagger={0.06} />

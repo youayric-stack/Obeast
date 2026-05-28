@@ -15,7 +15,14 @@
 }
 
 html {
+  overflow-x: clip;
+  max-width: 100vw;
+}
+body {
   scroll-behavior: smooth;
+  overflow-x: clip;
+  max-width: 100%;
+  width: 100%;
 }
 
 body {
@@ -27,4 +34,47 @@ body {
 ::selection {
   background: #1c1a17;
   color: #f4f1ec;
+}
+
+/* Responsive design tokens — desktop defaults, mobile overrides */
+:root {
+  --menu-h1-mb: 5rem;
+  --menu-item-py: 1.4rem;
+  --exterior-font-size: 1.55rem;
+  --chef-font-size: 1.3rem;
+  --chef-gap: 5rem;
+  --chef-tx: 0px;
+  --chef-to-interior: 6rem;
+  --chef-text-pl: 2.5rem;
+  --chef-text-pr: 2rem;
+  --sticky-left-py: 8rem;
+  --sticky-text-my: 5rem;
+  --sticky-text-pt: 2.5rem;
+  --sticky-col-pb: 5rem;
+  --interior-pb: 3rem;
+  --footer-pt: 6rem;
+  --footer-copyright-mt: 4rem;
+  --footer-pl: 8rem;
+}
+
+@media (max-width: 767px) {
+  :root {
+    --menu-h1-mb: 3rem;
+    --menu-item-py: 1rem;
+    --exterior-font-size: 1.1rem;
+    --chef-font-size: 0.9rem;
+    --chef-gap: 2rem;
+    --chef-tx: -2rem;
+    --chef-to-interior: 2.5rem;
+    --chef-text-pl: 0.5rem;
+    --chef-text-pr: 0.5rem;
+    --sticky-left-py: 5rem;
+    --sticky-text-my: 0px;
+    --sticky-text-pt: 3rem;
+    --sticky-col-pb: 0rem;
+    --interior-pb: 0rem;
+    --footer-pt: 2.5rem;
+    --footer-copyright-mt: 4.5rem;
+    --footer-pl: 2rem;
+  }
 }

@@ -14,14 +14,20 @@ export default function Home() {
       <Nav />
       <HeroWrapper />
       <GallerySection />
+      <div className="md:hidden" style={{ height: '4.5rem' }} />
+      <div className="hidden md:block h-28" />
       <MenuSection />
+      <div className="md:hidden" style={{ height: '3rem' }} />
+      <div className="hidden md:block h-28" />
       <StickyScrollSection />
-      <div style={{ marginTop: '11rem' }}>
-        <ExteriorSection />
-      </div>
-      <div style={{ background: '#1c1a17', paddingTop: '6rem' }}>
+      <div className="md:hidden" style={{ height: '3rem' }} />
+      <div className="hidden md:block h-28" />
+      <ExteriorSection />
+      <div style={{ background: '#1c1a17' }}>
+        <div className="md:hidden" style={{ height: '3rem' }} />
+        <div className="hidden md:block" style={{ height: '6rem' }} />
         <ChefSection />
-        <div style={{ paddingTop: '6rem' }}>
+        <div style={{ paddingTop: 'var(--chef-to-interior)' }}>
           <InteriorSection />
         </div>
       </div>
